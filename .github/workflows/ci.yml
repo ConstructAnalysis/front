@@ -56,9 +56,14 @@ jobs:
         run: docker build --pull --tag "front-smoke:${GITHUB_SHA}" .
 
       - name: Start frontend container
-        run: docker run --detach --name front-smoke -p 8080:80 "front-smoke:${GITHUB_SHA}"
+        run: |
+          docker run --detach --name front-smoke -p 8080:80 \
+            --add-host=auth-service:127.0.0.1 \
+            --add-host=input-service:127.0.0.1 \
+            --add-host=output-service:127.0.0.1 \
+            "front-smoke:${GITHUB_SHA}"
 
-      - name: Check frontend responds
+            - name: Check frontend responds
         run: |
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://localhost:8080/ -o /tmp/front-response.html; then
@@ -67,8 +72,12 @@ jobs:
             sleep 2
           done
 
-          test -s /tmp/front-response.html
-          grep -q '<html' /tmp/front-response.html
+          if [ ! -s /tmp/front-response.html ]; then
+            docker logs front-smoke
+            exit 1
+          fi
+
+          grep -qi '<html' /tmp/front-response.html
 
       - name: Stop frontend container
         if: always()
