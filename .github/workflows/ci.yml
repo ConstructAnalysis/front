@@ -63,7 +63,7 @@ jobs:
             --add-host=output-service:127.0.0.1 \
             "front-smoke:${GITHUB_SHA}"
 
-            - name: Check frontend responds
+      - name: Check frontend responds
         run: |
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://localhost:8080/ -o /tmp/front-response.html; then
