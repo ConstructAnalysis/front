@@ -1,0 +1,58 @@
+// Brand
+$white: #ffffff;
+$black: #000000;
+$orange: #f97316;
+$orange-hover: #e67500;
+$graphite: #2d2d2d;
+$blue: #1e5aae;
+$blue-hover: #184a90;
+$light-gray: #d7d7d7;
+
+// Neutrals
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+
+// Status
+$error: #dc2626;
+$error-bg: #fef2f2;
+$error-border: #fee2e2;
+$success: #166534;
+$success-bg: #f0fdf4;
+$success-border: #bbf7d0;
+$warning: #ffa940;
+$warning-bg: #fff8e6;
+
+// Layout
+$container-max: 1200px;
+$header-height: 100px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-xl: 30px;
+
+// Breakpoints (for documentation; use in media queries directly)
+// mobile: < 768px
+// tablet: 768–992px
+// desktop: > 992px
+
+:root {
+  --color-white: #{$white};
+  --color-orange: #{$orange};
+  --color-orange-hover: #{$orange-hover};
+  --color-blue: #{$blue};
+  --color-blue-hover: #{$blue-hover};
+  --color-graphite: #{$graphite};
+  --color-gray-50: #{$gray-50};
+  --color-gray-500: #{$gray-500};
+  --color-error: #{$error};
+  --color-success: #{$success};
+  --radius-md: #{$radius-md};
+  --focus-ring: 0 0 0 3px rgba(30, 90, 174, 0.35);
+}
