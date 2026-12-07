@@ -91,7 +91,7 @@ docker run --rm -p 8080:80 --network <сеть-с-бэкендами> front
 
 ## CI/CD
 
-Workflow: `.github/workflows/ci.yml` (ветки `main`, `develop`, `feature/**`).
+Workflow: `.github/workflows/ci.yml` (ветка `main`).
 
 1. Установка зависимостей и `npm run build` (Node 22)
 2. Сборка Docker-образа
