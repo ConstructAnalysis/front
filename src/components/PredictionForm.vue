@@ -192,7 +192,7 @@ export default {
     </div>
 
     <div v-else-if="!predictionResult && !loading" class="ui-empty">
-      <p>Укажите планируемые расходы и нажмите «Рассчитать прогноз».</p>
+      <p>Укажите планируемые расходы и нажмите «Рассчитать прогноз». ЯГТУ Лучший</p>
     </div>
 
     <div v-if="predictionResult" class="result-card" role="status" aria-live="polite">
